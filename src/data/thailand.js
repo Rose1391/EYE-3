@@ -594,83 +594,84 @@ export const thailandChecklist = [
 // Free-cancellation deadlines drive the in-app alert. Dates are ISO in property local time.
 // Prices converted at planning rate ~1 THB = 3.35 BDT, 1 USD = 121 BDT — confirm live.
 export const bookingsMeta = {
-  note: "Live from your Agoda, Booking.com, Klook and Ticket2Attraction mail as of 21 Aug. Seven bookings were cancelled 16–19 Aug (listed at the bottom). ✅ Koh Samui is now SETTLED — Mimosa 31 Aug–2 Sep, then Tolani 2–5 Sep, exactly the combo in your cost plan. Bangkok still has duplicates: THREE lebua and TWO Centre Point bookings, all free to cancel until 2 Sep.",
+  note: "Live from your mail as of 30 Aug. ✅ KOH SAMUI IS DONE AND PAID — Mimosa 31 Aug–2 Sep, then Tolani 2–5 Sep. Ten bookings were cancelled (listed at the bottom). Only Bangkok is left: TWO lebua and TWO Centre Point bookings for the same nights, all free to cancel until 2 Sep.",
   fxNote: "BDT shown at mid-market rates as of 21 Aug 2026 (1 USD = ৳123.50, 1 THB = ৳3.70, 1 CNY = ৳17.15). These are mid-market reference rates from Xe/exchange-rates.org — I can't access a Bloomberg terminal, and Agoda charges in the booking currency at their own rate on the payment date (already including a 5% adjustment), so your actual card debit will run slightly higher."
 };
 
 export const thailandBookings = [
-  // ═══ KOH SAMUI ═══
+  // ═══ KOH SAMUI — SETTLED ═══
   {
     id: "1755039056", manageUrl: "https://www.agoda.com/account/bookings.html", source: "Agoda", leg: "samui", currency: "USD",
-    property: "Mimosa Resort & Spa (early nights)", area: "Maenam, Koh Samui (north)",
-    status: "overlap", checkIn: "2026-08-31", checkOut: "2026-09-02", nights: 2,
+    property: "Mimosa Resort & Spa", area: "Maenam, Koh Samui (north)",
+    status: "confirmed", checkIn: "2026-08-31", checkOut: "2026-09-02", nights: 2,
     room: "Jacuzzi Lover Deluxe", occupancy: "2 adults", board: "Breakfast · WiFi · parking · gym",
     guest: "Mohammad Rezwanul Haque Rose",
     priceLabel: "USD 254.38", priceBdt: "৳31,416",
     breakdown: [["Rooms (2 nights)", "USD 214.12"], ["Taxes & fees", "USD 40.26"]],
     freeCancelUntil: "2026-08-27T23:59:00",
     cancelTiers: [["Until 27 Aug 11:59 PM", "Free"], ["From 28 Aug", "Non-refundable"]],
-    payment: "Pay later — auto-charged 26 Aug 2026 to Visa ••1980. Covers your arrival nights (31 Aug–2 Sep) before the Samui main stay.",
+    payment: "✅ PAID — receipt issued 29 Aug. Your arrival nights, 31 Aug–2 Sep. Airport is ~10 min away.",
     phone: "",
   },
   {
-    id: "2033970977", manageUrl: "https://www.agoda.com/account/bookings.html", source: "Agoda", leg: "samui", currency: "CNY",
-    property: "Tolani Resort Koh Samui", area: "Choeng Mon / Laem Set, Koh Samui",
-    status: "overlap", checkIn: "2026-09-02", checkOut: "2026-09-05", nights: 3,
-    room: "Tropical Pool Villa", occupancy: "2 adults", board: "Breakfast, WiFi, parking, gym",
+    id: "2045441952", manageUrl: "https://www.agoda.com/account/bookings.html", source: "Agoda", leg: "samui", currency: "BDT",
+    property: "Tolani Resort Koh Samui", area: "Huathanon Lamai, Koh Samui (south-east)",
+    status: "confirmed", checkIn: "2026-09-02", checkOut: "2026-09-05", nights: 3,
+    room: "Tropical Pool Villa", occupancy: "2 adults",
+    board: "Breakfast · Welcome drink & snack · Turn-down service · WiFi · Coffee/tea · Drinking water",
     guest: "Mohammad Rezwanul Haque Rose",
-    priceLabel: "RMB 3,651.66", priceBdt: "৳62,636",
-    breakdown: [["Tropical Pool Villa (3 nights)", "RMB 3,073.80"], ["Taxes & fees", "RMB 577.86"]],
-    freeCancelUntil: "2026-08-30T23:59:00",
-    cancelTiers: [["Until 30 Aug 11:59 PM", "Free"], ["From 31 Aug", "Non-refundable"]],
-    payment: "Pay later — auto-charged 29 Aug 2026 to Visa ••1980. Priced in CNY. The other two Tolani bookings (USD & CNY, 1–5 Sep) were cancelled 16 Aug.",
+    priceLabel: "Tk 58,999.47", priceBdt: "৳58,999",
+    breakdown: [["Rooms (3 nights)", "Tk 49,664.19"], ["Taxes & fees", "Tk 9,335.28"], ["Limited Time Offer", "20% discount included"]],
+    freeCancelUntil: "2026-08-29T23:59:00",
+    cancelTiers: [["Paid in full 29 Aug", "Non-refundable"]],
+    payment: "✅ PAID IN FULL 29 Aug — Tk 58,999.47 charged, priced directly in BDT so no FX conversion applies. Replaces the earlier Tolani booking 2033970977, which was cancelled after a card decline.",
     phone: "",
   },
-  // ═══ BANGKOK ═══
+  // ═══ BANGKOK — still to decide ═══
   {
     id: "2042886132", manageUrl: "https://www.agoda.com/account/bookings.html", source: "Agoda", leg: "bangkok", currency: "THB",
-    property: "Tower Club at Lebua — NEWEST", area: "Silom, Bangkok (riverside)",
+    property: "Tower Club at Lebua — KEEP THIS", area: "Silom, Bangkok (riverside)",
     status: "overlap", checkIn: "2026-09-05", checkOut: "2026-09-08", nights: 3,
     room: "Tower Club Suite River View with Lounge", occupancy: "2 adults",
-    board: "Complimentary minibar · Lounge · Parking · Gym · Free WiFi · Coffee & tea",
+    board: "Complimentary minibar · Club lounge · Parking · Gym · WiFi · Coffee & tea",
     guest: "Mohammad Rezwanul Haque Rose",
     priceLabel: "THB 17,973.02", priceBdt: "৳66,500",
     breakdown: [["Rooms (3 nights)", "THB 17,869.83"], ["Taxes & fees", "THB 3,163.32"], ["Agoda Deals Discount 17.12%", "− THB 3,060.13"]],
     freeCancelUntil: "2026-09-02T23:59:00",
     cancelTiers: [["Until 2 Sep 11:59 PM", "Free"], ["From 3 Sep", "Non-refundable"]],
-    payment: "Booked 20 Aug — auto-charged 1 Sep 2026 to Visa ••1980. Cheaper than the earlier Tower Club booking (2035049726) for the same suite. lebua confirmed by email they'll hold your luggage after checkout on 8 Sep for the late flight.",
+    payment: "Auto-charged 1 Sep to Visa ••1980. ✉️ lebua Reservations (rsvn@lebua.com) have your requests on file against THIS booking ID: king-size bed, renovated/odour-free room for Affaan, and your wedding anniversary noted. They'll do their best subject to availability.",
     phone: "+66 2 624 9999",
   },
   {
     id: "2035049726", manageUrl: "https://www.agoda.com/account/bookings.html", source: "Agoda", leg: "bangkok", currency: "THB",
-    property: "lebua at State Tower — Tower Club (earlier)", area: "Silom, Bangkok",
+    property: "lebua Tower Club (duplicate)", area: "Silom, Bangkok",
     status: "overlap", checkIn: "2026-09-05", checkOut: "2026-09-08", nights: 3,
     room: "Tower Club Suite River View with Lounge", occupancy: "2 adults, 1 child (aged 1)",
-    board: "Breakfast · Club lounge · Complimentary minibar · Afternoon tea",
+    board: "Breakfast · Club lounge · Minibar · Afternoon tea",
     guest: "Mohammad Rezwanul Haque Rose",
     priceLabel: "THB 18,995.47", priceBdt: "৳70,283",
     breakdown: [["Rooms (3 nights)", "THB 17,287.71"], ["Taxes & fees", "THB 3,059.59"], ["Early Booking Saver 7.82%", "− THB 1,351.83"]],
     freeCancelUntil: "2026-09-02T23:59:00",
     cancelTiers: [["Until 2 Sep 11:59 PM", "Free"], ["From 3 Sep", "Non-refundable"]],
-    payment: "⚠️ DUPLICATE of 2042886132 — same suite, ৳3,783 more. lebua confirmed TWO reservations exist under your name for 5–8 Sep. Cancel one before 2 Sep.",
+    payment: "⚠️ DUPLICATE of 2042886132 — same suite, ৳3,783 MORE. Your room requests are logged against 2042886132, so cancel THIS one before 2 Sep.",
     phone: "+66 2 624 9999",
   },
   {
     id: "2042308164", manageUrl: "https://www.agoda.com/account/bookings.html", source: "Agoda", leg: "bangkok", currency: "THB",
-    property: "Centre Point Plus Silom — NEWEST", area: "Silom / Charoenkrung, Bangkok",
+    property: "Centre Point Plus Silom — Grand Suite", area: "Silom / Charoenkrung, Bangkok",
     status: "overlap", checkIn: "2026-09-05", checkOut: "2026-09-08", nights: 3,
-    room: "Grand Suite Room", occupancy: "2 adults", board: "Breakfast · Parking · Free WiFi",
+    room: "Grand Suite Room", occupancy: "2 adults", board: "Breakfast · Parking · WiFi",
     guest: "Mohammad Rezwanul Haque Rose",
     priceLabel: "THB 12,954.53", priceBdt: "৳47,932",
     breakdown: [["Rooms (3 nights)", "THB 11,006.04"], ["Taxes & fees", "THB 1,948.49"]],
     freeCancelUntil: "2026-09-02T23:59:00",
     cancelTiers: [["Until 2 Sep 11:59 PM", "Free"], ["From 3 Sep", "Non-refundable"]],
-    payment: "Booked 18 Aug · Pay at hotel. Special request logged: non-smoking room. The hotel replied 20 Aug: this room type comes with ONE DOUBLE BED — confirm that suits all three of you.",
+    payment: "Pay at hotel. Non-smoking room requested. ⚠️ Hotel replied 20 Aug: this room type has ONE DOUBLE BED only — check that works for the three of you.",
     phone: "+66 2 266 0521",
   },
   {
     id: "2034358886", manageUrl: "https://www.agoda.com/account/bookings.html", source: "Agoda", leg: "bangkok", currency: "THB",
-    property: "Centre Point Plus Silom (earlier)", area: "Silom / Charoenkrung, Bangkok",
+    property: "Centre Point Plus Silom — Deluxe Plus", area: "Silom / Charoenkrung, Bangkok",
     status: "overlap", checkIn: "2026-09-05", checkOut: "2026-09-08", nights: 3,
     room: "Deluxe Plus (apartment-style)", occupancy: "2 adults", board: "Breakfast included",
     guest: "Mohammad Rezwanul Haque Rose",
@@ -678,35 +679,26 @@ export const thailandBookings = [
     breakdown: [["Rooms (3 nights)", "THB 9,895.59"], ["Taxes & fees", "THB 1,751.61"]],
     freeCancelUntil: "2026-09-02T23:59:00",
     cancelTiers: [["Until 2 Sep 11:59 PM", "Free"], ["From 3 Sep", "Non-refundable"]],
-    payment: "⚠️ DUPLICATE property with 2042308164 (different room type). Cashback ~THB 845. Decide which room you want and cancel the other.",
+    payment: "⚠️ DUPLICATE property with 2042308164 (different room type). Apartment-style with kitchenette — handy for warming milk. Cashback ~THB 845.",
     phone: "+66 2 266 0521",
-  },
-  {
-    id: "2034349422", manageUrl: "https://www.agoda.com/account/bookings.html", source: "Agoda", leg: "bangkok", currency: "THB",
-    property: "lebua at State Tower — Premium Suite", area: "Silom, Bangkok",
-    status: "overlap", checkIn: "2026-09-05", checkOut: "2026-09-08", nights: 3,
-    room: "lebua Premium Suite River View", occupancy: "2 adults, 1 child",
-    board: "Breakfast · 47% early-booking discount",
-    guest: "Mohammad Rezwanul Haque Rose",
-    priceLabel: "THB 15,846.02", priceBdt: "৳58,630",
-    breakdown: [["Rooms (3 nights)", "THB 14,593.41"], ["Taxes & fees", "THB 2,582.56"], ["App coupon 9.11%", "− THB 1,329.95"]],
-    freeCancelUntil: "2026-09-02T23:59:00",
-    cancelTiers: [["Until 2 Sep 11:59 PM", "Free"], ["From 3 Sep", "Non-refundable (100%)"]],
-    payment: "⚠️ THIRD lebua booking. Premium Suite (no Tower Club lounge). Free BTS Saphan Taksin shuttle 07:00–17:00.",
-    phone: "+66 2 624 9999",
   },
 ];
 
+
 // ─── CANCELLED (kept for reference — do not count in costs) ──────────────────
 export const cancelledBookings = [
-  { id: "6896299202", property: "Sea Valley Resort", source: "Booking.com", when: "19 Aug", note: "Cancelled FREE of charge." },
-  { id: "2036252454 / 2523920499", property: "Avani+ Samui Resort (Pool Villa, 1–5 Sep)", source: "Agoda", when: "19 Aug", note: "Cancelled. Hotel conf 100851622811 — the resort's 18 Aug confirmation referred to this same reservation." },
+  { id: "2034349422", property: "lebua at State Tower — Premium Suite", source: "Agoda", when: "29 Aug", note: "Cancelled." },
+  { id: "2033970977", property: "Tolani Resort (CNY, 2–5 Sep)", source: "Agoda", when: "29 Aug", note: "Card declined; rebooked as 2045441952 in BDT." },
+  { id: "6896299202", property: "Sea Valley Resort", source: "Booking.com", when: "19 Aug", note: "Cancelled free of charge." },
+  { id: "2036252454 / 2523920499", property: "Avani+ Samui Resort (Pool Villa)", source: "Agoda", when: "19 Aug", note: "Hotel conf 100851622811 — same reservation." },
   { id: "2034352678", property: "Chatrium Hotel Riverside Bangkok", source: "Agoda", when: "18 Aug", note: "" },
   { id: "2034357546", property: "Avani+ Riverside Bangkok", source: "Agoda", when: "18 Aug", note: "" },
-  { id: "2033972495", property: "Tolani Resort Koh Samui (CNY, 1–5 Sep)", source: "Agoda", when: "16 Aug", note: "" },
-  { id: "2032908571", property: "Tolani Resort Koh Samui (USD, 1–5 Sep)", source: "Agoda", when: "16 Aug", note: "" },
-  { id: "2033975213", property: "Mimosa Resort & Spa (1–5 Sep)", source: "Agoda", when: "16 Aug", note: "Card payment declined, then cancelled." },
+  { id: "2033972495", property: "Tolani Resort (CNY, 1–5 Sep)", source: "Agoda", when: "16 Aug", note: "" },
+  { id: "2032908571", property: "Tolani Resort (USD, 1–5 Sep)", source: "Agoda", when: "16 Aug", note: "" },
+  { id: "2033975213", property: "Mimosa Resort & Spa (1–5 Sep)", source: "Agoda", when: "16 Aug", note: "Card declined, then cancelled." },
+  { id: "2045422228 / 2045424524 / 2045426768", property: "Failed Visa attempts (Tolani)", source: "Agoda", when: "29 Aug", note: "No booking made, not charged." },
 ];
+
 
 // ─── ACTIVITY BOOKINGS (confirmed & paid) ────────────────────────────────────
 export const activityBookings = [
@@ -745,13 +737,20 @@ export const activityBookings = [
 // ─── THAILAND AIRPORT TRANSFER ───────────────────────────────────────────────
 export const thailandTransfers = [
   {
-    leg: "Dhaka → Airport, departure day",
-    date: "Mon 31 Aug 2026 — for TG340 at 02:30",
-    provider: "MTB Meet & Greet / Pick & Drop (Mutual Trust Bank cardholder program)",
-    note: "Requests were placed through MTB Neo — check the app for the confirmed order ID, vehicle and chauffeur details, which usually arrive by email 1–2 days before. Because TG340 departs 02:30, the pickup falls late on 30 Aug. Book it the same way you did for the Umrah leg (Trivia Aviation / Convoy Service).",
+    leg: "Dhaka home → Airport (TG340 departure)",
+    date: "Sun 30 Aug 2026 · report 22:45",
+    provider: "Trivia Aviation Ltd — MTB Cardholder Program (REVISED 30 Aug)",
+    vehicle: "Dh-Mt-Cha-52-0325",
+    driver: "Shahin Mia",
+    driverPhone: "01716017051",
+    from: "Dhaka North Cantonment (1216), Bihongo, Moinul Road Area, Dhaka Cantonment",
+    to: "Hazrat Shahjalal Intl — TG340 Thai Airways (02:30, 31 Aug)",
+    office: "Trivia Aviation · Md. Mahabub Hossain (Manager) · +88 02 883 7694-6 · +88 0192 991 8222",
+    note: "⚠️ This is the REVISED assignment sent 30 Aug — it supersedes the earlier vehicle/driver details. Report 22:45 tonight for the 02:30 TG340.",
     icon: "🚘",
   },
 ];
+
 
 
 // ─── COMMUNICATION — SIM, eSIM & RIDE-HAILING IN THAILAND ────────────────────
@@ -992,3 +991,22 @@ export const thaiPhrases = [
 
 // ─── OFFLINE-FIRST FLAG ──────────────────────────────────────────────────────
 export const offlineEssentials = "Screenshot these three before you fly: your Bookings, the Thai Phrases, and the Dos & Don'ts. They're the sections you'll want when data is patchy — on the Samui ring road, at a pier, or in a taxi.";
+
+// ─── THAI E-VISAS (issued 27 Aug 2026, Dhaka) ────────────────────────────────
+export const thaiVisaMeta = {
+  type: "Tourist TR · Single entry",
+  issued: "27 August 2026",
+  validFrom: "27 August 2026",
+  validUntil: "24 November 2026",
+  place: "Dhaka",
+  remarks: "Employment Prohibited",
+  agent: "Issued via globaltravelsbd22@gmail.com (Global Travels BD)",
+  note: "Single-entry tourist visas, valid until 24 Nov — comfortably covering your 31 Aug–8 Sep trip. Carry a printed copy plus the PDF saved offline; Thai immigration may ask to see it alongside your onward ticket.",
+};
+
+export const thaiVisas = [
+  { name: "Farzana Binta Rahman", visa: "F2401430", passport: "A13706191", dob: "09 Sep 1994", sex: "F", ref: "DAC001-202608-6111093" },
+  { name: "Affaan Rehbar", visa: "F2401431", passport: "A09045472", dob: "30 Sep 2024", sex: "M", ref: "DAC001-202608-6111191" },
+];
+
+export const thaiVisaMissing = "⚠️ Rose's Thai e-visa isn't here yet. Only Farzana's and Affaan's have been provided — chase the third with your agent (globaltravelsbd22@gmail.com) before you fly, since all three of you need one to board.";

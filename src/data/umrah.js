@@ -563,6 +563,18 @@ export const umrahTransfers = [
     office: "Convoy Airport Booth · 01312331376",
     note: "⚠️ TWO providers have confirmed the same 21 Aug 23:45 pickup (Trivia and Convoy). Confirm with MTB which one is actually coming so you don't have two cars — or one none.",
   },
+  {
+    leg: "Airport → Dhaka home (BG338 arrival)",
+    date: "Sun 30 Aug 2026 · report 09:30",
+    provider: "Convoy Service, Airport Booth — MTB Cardholder Program",
+    vehicle: "45-5950 (Toyota Premio)",
+    driver: "Rifat / Monir-2",
+    driverPhone: "01404472103",
+    from: "Hazrat Shahjalal Intl — meeting the BG338 arrival (lands 09:10)",
+    to: "Dhaka North Cantonment (1216), Bihongo, Moinul Road Area, Dhaka Cantonment",
+    office: "Convoy Airport Booth · 01312331376",
+    note: "✅ CONFIRMED — your ride home from the Umrah return. Pickup 09:30, twenty minutes after BG338 lands.",
+  }
 ];
 
 export const umrahTransferNote = "Both services come free under your MTB Mutual Trust Bank cardholder Meet & Greet / Pick & Drop program. If the chauffeur changes, they SMS the new details. Separate MTB Meet & Greet requests were also placed for arrival — check the MTB Neo app for those order IDs.";

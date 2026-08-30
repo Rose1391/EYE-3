@@ -9,6 +9,7 @@ import {
   carRentalIntro, carRentalOptions, carRentalTips,
   bangkokRiverside, bangkokRiversideVerdict,
   thailandBookings, bookingsMeta, cancelledBookings, activityBookings, thailandTransfers,
+  thaiVisaMeta, thaiVisas, thaiVisaMissing,
   thailandSimOperators, thailandSimRecommendation, thailandSimTips,
   thailandRideApps, thailandRideRecommendation,
   carRentalOperatorsCompared, yarisPriceBreakdown, carRentalWhatsapp,
@@ -273,11 +274,20 @@ function BookingsTab() {
       </div>
       <div style={{ padding: "0 20px" }}>
         {thailandTransfers.map((t, i) => (
-          <div key={i} className="card pad" style={{ marginBottom: 10 }}>
+          <div key={i} className="card pad" style={{ marginBottom: 10, borderLeft: "3px solid var(--m-blue)" }}>
             <div style={{ fontWeight: 700, fontSize: 13, marginBottom: 2 }}>{t.icon} {t.leg}</div>
-            <div style={{ fontSize: 11.5, color: "var(--m-blue)", fontWeight: 600, marginBottom: 6 }}>{t.date}</div>
-            <div style={{ fontSize: 12, color: "var(--ink)", fontWeight: 600, marginBottom: 5 }}>{t.provider}</div>
-            <div style={{ fontSize: 12, color: "var(--slate)", lineHeight: 1.6 }}>{t.note}</div>
+            <div style={{ fontSize: 11.5, color: "var(--m-blue)", fontWeight: 700, marginBottom: 7 }}>{t.date}</div>
+            <div style={{ fontSize: 12, color: "var(--ink)", fontWeight: 600, marginBottom: 7 }}>{t.provider}</div>
+            <div style={{ display: "grid", gridTemplateColumns: "auto 1fr", gap: "4px 9px", fontSize: 11.5 }}>
+              <span style={{ color: "var(--mist)", fontWeight: 700 }}>Vehicle</span><span style={{ fontFamily: "var(--font-mono)", color: "var(--ink)" }}>{t.vehicle}</span>
+              <span style={{ color: "var(--mist)", fontWeight: 700 }}>Driver</span><span style={{ color: "var(--ink)" }}>{t.driver}</span>
+              <span style={{ color: "var(--mist)", fontWeight: 700 }}>Call</span>
+              <a href={`tel:${t.driverPhone}`} style={{ fontFamily: "var(--font-mono)", color: "var(--m-blue)", fontWeight: 700 }}>📞 {t.driverPhone}</a>
+              <span style={{ color: "var(--mist)", fontWeight: 700 }}>From</span><span style={{ color: "var(--slate)", lineHeight: 1.45 }}>{t.from}</span>
+              <span style={{ color: "var(--mist)", fontWeight: 700 }}>To</span><span style={{ color: "var(--slate)", lineHeight: 1.45 }}>{t.to}</span>
+              <span style={{ color: "var(--mist)", fontWeight: 700 }}>Office</span><span style={{ color: "var(--slate)", lineHeight: 1.45 }}>{t.office}</span>
+            </div>
+            <div className="tip warn" style={{ marginTop: 8 }}>{t.note}</div>
           </div>
         ))}
       </div>
@@ -928,14 +938,28 @@ function TravelersTab() {
         ))}
       </div>
     )},
-    { key: "visa", icon: "📄", label: "Visa & documents", sub: "e-visa required", accent: "#A82838", render: () => (
+    { key: "visa", icon: "📄", label: "Thai e-visas", sub: `${thaiVisas.length} of 3 issued`, accent: "#A82838", render: () => (
       <div style={{ padding: "0 14px" }}>
-        <div className="tip warn" style={{ marginTop: 0, marginBottom: 10 }}>
-          <strong>Thai e-visa required</strong> for Bangladeshi passports — for all three travellers, including Affaan. Apply well before departure.
+        <div style={{ display: "grid", gridTemplateColumns: "auto 1fr", gap: "4px 9px", fontSize: 12, marginBottom: 10 }}>
+          <span style={{ color: "var(--mist)", fontWeight: 700 }}>Type</span><span style={{ color: "var(--ink)" }}>{thaiVisaMeta.type}</span>
+          <span style={{ color: "var(--mist)", fontWeight: 700 }}>Issued</span><span style={{ color: "var(--ink)" }}>{thaiVisaMeta.issued} · {thaiVisaMeta.place}</span>
+          <span style={{ color: "var(--mist)", fontWeight: 700 }}>Valid</span><span style={{ color: "var(--ink)" }}>{thaiVisaMeta.validFrom} → {thaiVisaMeta.validUntil}</span>
+          <span style={{ color: "var(--mist)", fontWeight: 700 }}>Remarks</span><span style={{ color: "var(--slate)" }}>{thaiVisaMeta.remarks}</span>
         </div>
-        <div style={{ fontSize: 12.5, color: "var(--slate)", lineHeight: 1.65 }}>
-          Passports must be valid 6+ months beyond travel. Keep the e-visa approval, flight tickets, and hotel confirmations saved offline — see the Packing tab's document checklist.
-        </div>
+        {thaiVisas.map((v, i) => (
+          <div key={i} style={{ padding: "9px 0", borderTop: "1px solid var(--line)" }}>
+            <div style={{ fontWeight: 700, fontSize: 12.5, marginBottom: 3 }}>{v.name}</div>
+            <div style={{ display: "grid", gridTemplateColumns: "auto 1fr", gap: "2px 8px", fontSize: 11 }}>
+              <span style={{ color: "var(--mist)" }}>Visa no.</span><span style={{ fontFamily: "var(--font-mono)", color: "#0E6B6B", fontWeight: 700 }}>{v.visa}</span>
+              <span style={{ color: "var(--mist)" }}>Passport</span><span style={{ fontFamily: "var(--font-mono)", color: "var(--ink)" }}>{v.passport}</span>
+              <span style={{ color: "var(--mist)" }}>DOB</span><span style={{ fontFamily: "var(--font-mono)", color: "var(--slate)" }}>{v.dob}</span>
+              <span style={{ color: "var(--mist)" }}>Ref</span><span style={{ fontFamily: "var(--font-mono)", fontSize: 10, color: "var(--slate)" }}>{v.ref}</span>
+            </div>
+          </div>
+        ))}
+        <div className="tip warn" style={{ marginTop: 10 }}>{thaiVisaMissing}</div>
+        <div style={{ fontSize: 11.5, color: "var(--slate)", lineHeight: 1.6, marginTop: 9, paddingTop: 8, borderTop: "1px solid var(--line)" }}>{thaiVisaMeta.note}</div>
+        <div style={{ fontSize: 11, color: "var(--mist)", marginTop: 6 }}>{thaiVisaMeta.agent}</div>
       </div>
     )},
   ];
